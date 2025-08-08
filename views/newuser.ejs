@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New User</title>
+    <link rel="stylesheet" href="/style.css" /> 
+</head>
+<body>
+    <div class="form-container">
+        <h2 class="form-title">Join us today!</h2>
+        <form method="POST" action="/user/new" class="user-form">
+            <input type="text" name="username" class="input-field" placeholder="Enter your username" required>
+            <input type="email" name="email" class="input-field" placeholder="Enter your email" required>
+            <input type="password" name="password" class="input-field" placeholder="Enter your password" required>
+            <button type="submit" class="submit-btn">Create User</button>
+        </form>
+    </div>
+</body>
+</html>

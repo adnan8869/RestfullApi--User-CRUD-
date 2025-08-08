@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Users</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+        <a href="/user/new" class="create-user-link">Create New User</a>
+      <h1 class="page-title">All Users</h1>
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th class="table-header">Id</th>
+            <th class="table-header">Username</th>
+            <th class="table-header">Email</th>
+            <th class="table-header">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (user of users){ %>
+          <tr class="user-row">
+            <td class="table-data"><%= user.id %></td>
+            <td class="table-data"><%= user.username %></td>
+            <td class="table-data"><%= user.email %></td>
+            <td class="table-actions">
+              <form method="GET" action="/user/<%=user.id%>/edit" class="action-form">
+                <button class="action-btn">Edit username</button>
+              </form>
+              <form method="GET" action="/user/<%= user.id %>/delete" class="action-form">
+                <button class="action-btn delete-btn">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+      
+    </div>
+  </body>
+</html>
